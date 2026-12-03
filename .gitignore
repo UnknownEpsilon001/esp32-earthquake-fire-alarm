@@ -1,0 +1,15 @@
+# Local Claude instructions
+CLAUDE.md
+.claude/
+
+# Local audio, staged SD card files, and card-formatting utility
+/sound/
+
+# Arduino build output and local editor state
+/build/
+/.arduino/
+/.vscode/
+*.bin
+*.elf
+*.hex
+*.map

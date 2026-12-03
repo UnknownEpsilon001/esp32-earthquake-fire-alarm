@@ -1,0 +1,861 @@
+<meta charset="utf-8">
+<title>Earthquake + Smoke Detector — Wiring Reference</title>
+
+<style>
+  :root {
+    --bg:        #EFF1F4;
+    --surface:   #FFFFFF;
+    --surface-2: #F7F8FA;
+    --ink:       #14181D;
+    --ink-soft:  #4E5866;
+    --ink-faint: #78838F;
+    --line:      #D7DCE2;
+    --line-soft: #E6EAEF;
+    --steel:     #3F6083;
+    --caution:   #9A5B08;
+    --caution-bg:#FBF3E5;
+
+    --w-5v:   #CF3A3A;
+    --w-3v3:  #C2670C;
+    --w-gnd:  #39424E;
+    --w-sda:  #2660C8;
+    --w-scl:  #A8850A;
+    --w-sig:  #16855C;
+    --w-play: #7B44BE;
+    --w-btn:  #6C7684;
+    --w-buzz: #B23A5A;
+    --w-smoke:#008A9A;
+
+    --rule: 1px solid var(--line);
+    --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0E1116;
+      --surface:   #161A20;
+      --surface-2: #1C222A;
+      --ink:       #E4E8ED;
+      --ink-soft:  #A2ACB8;
+      --ink-faint: #7A8592;
+      --line:      #262D37;
+      --line-soft: #1F252D;
+      --steel:     #8FB2D8;
+      --caution:   #E8B061;
+      --caution-bg:#241D10;
+
+      --w-5v:   #FF7070;
+      --w-3v3:  #FFAA55;
+      --w-gnd:  #A9B3C0;
+      --w-sda:  #74AAFF;
+      --w-scl:  #FFD84D;
+      --w-sig:  #4FD9A2;
+      --w-play: #C08CFF;
+      --w-btn:  #CFD6DF;
+      --w-buzz: #FF7E9D;
+      --w-smoke:#55D6E5;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0E1116;
+    --surface:   #161A20;
+    --surface-2: #1C222A;
+    --ink:       #E4E8ED;
+    --ink-soft:  #A2ACB8;
+    --ink-faint: #7A8592;
+    --line:      #262D37;
+    --line-soft: #1F252D;
+    --steel:     #8FB2D8;
+    --caution:   #E8B061;
+    --caution-bg:#241D10;
+
+    --w-5v:   #FF7070;
+    --w-3v3:  #FFAA55;
+    --w-gnd:  #A9B3C0;
+    --w-sda:  #74AAFF;
+    --w-scl:  #FFD84D;
+    --w-sig:  #4FD9A2;
+    --w-play: #C08CFF;
+    --w-btn:  #CFD6DF;
+    --w-buzz: #FF7E9D;
+    --w-smoke:#55D6E5;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  /* ---------------------------------------------------------- masthead -- */
+
+  .masthead { display: flex; flex-direction: column; gap: 20px; }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 4.6vw, 46px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .trace { display: block; width: 100%; height: 44px; color: var(--steel); opacity: 0.5; }
+  .trace polyline { stroke-dasharray: 2400; stroke-dashoffset: 0; animation: draw 2.4s ease-out; }
+  @keyframes draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trace polyline { animation: none; } }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .fact {
+    flex: 1 1 150px;
+    padding: 14px 18px;
+    border-right: var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .fact:last-child { border-right: 0; }
+  .fact b {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .fact span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ----------------------------------------------------------- section -- */
+
+  section { display: flex; flex-direction: column; gap: 20px; }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  h2 em {
+    float: right;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  /* ----------------------------------------------------------- diagram -- */
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  .board {
+    background: var(--surface);
+    border: var(--rule);
+    border-radius: 3px;
+    padding: 20px 16px;
+    overflow-x: auto;
+  }
+  .board svg { display: block; min-width: 780px; width: 100%; height: auto; }
+
+  figcaption { color: var(--ink-soft); font-size: 14px; max-width: 70ch; }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .key i { display: inline-flex; align-items: center; gap: 7px; font-style: normal; }
+  .key i::before {
+    content: "";
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .k5v   { color: var(--w-5v); }
+  .k3v3  { color: var(--w-3v3); }
+  .kgnd  { color: var(--w-gnd); }
+  .ksda  { color: var(--w-sda); }
+  .kscl  { color: var(--w-scl); }
+  .ksig  { color: var(--w-sig); }
+  .kplay { color: var(--w-play); }
+  .kbtn  { color: var(--w-btn); }
+  .kbuzz { color: var(--w-buzz); }
+  .ksmoke{ color: var(--w-smoke); }
+
+  /* ------------------------------------------------------------- cards -- */
+
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .module {
+    background: var(--surface);
+    border: var(--rule);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .module header {
+    padding: 12px 16px;
+    border-bottom: var(--rule);
+    background: var(--surface-2);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .module h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .module header span {
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  td {
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td.pin { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.note { color: var(--ink-soft); font-size: 13px; }
+
+  .chip {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: baseline;
+  }
+  .c5v   { background: var(--w-5v); }
+  .c3v3  { background: var(--w-3v3); }
+  .cgnd  { background: var(--w-gnd); }
+  .csda  { background: var(--w-sda); }
+  .cscl  { background: var(--w-scl); }
+  .csig  { background: var(--w-sig); }
+  .cplay { background: var(--w-play); }
+  .cbtn  { background: var(--w-btn); }
+  .cbuzz { background: var(--w-buzz); }
+  .csmoke{ background: var(--w-smoke); }
+
+  /* ---------------------------------------------------------- cautions -- */
+
+  .cautions { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+  .caution {
+    background: var(--caution-bg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--caution);
+    border-radius: 3px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .caution b {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--caution);
+  }
+  .caution p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .caution code { color: var(--ink); }
+
+  /* ------------------------------------------------------ bring-up list -- */
+
+  ol.bringup { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 2px; }
+  ol.bringup li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: var(--rule);
+    border-radius: 3px;
+  }
+  ol.bringup li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--steel);
+    font-variant-numeric: tabular-nums;
+  }
+  ol.bringup strong { display: block; font-size: 15px; }
+  ol.bringup p { margin: 2px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    border-top: var(--rule);
+    padding-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  a { color: var(--steel); }
+  a:focus-visible, li:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+</style>
+
+<div class="wrap">
+
+  <!-- ================================================== masthead ======= -->
+  <div class="masthead">
+    <div class="kicker">ESP32 · GY-87 · SW-420 · MQ-2 · DFPLAYER · BUZZER</div>
+    <h1>Earthquake + Smoke Detector Wiring</h1>
+    <p class="standfirst">
+      Bench reference for the <code>earthquake_detector.ino</code> pin map. Twenty-one
+      circuit links, six modules, three power rails. Every GPIO here matches a
+      constant at the top of the sketch — change one, change the other.
+    </p>
+
+    <svg class="trace" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"
+        points="0,22 30,21 60,23 90,21 120,22 150,20 180,23 210,22 240,21 270,23 300,18
+                312,30 324,8 336,38 348,4 360,40 372,6 384,36 396,10 408,34 420,12
+                432,32 444,14 456,30 468,16 480,29 492,17 504,27 516,19 528,26 540,20
+                560,25 580,20 600,24 620,21 645,23 670,21 700,23 730,21 765,22 800,21
+                840,23 880,21 920,22 960,22 1000,22" />
+    </svg>
+
+    <div class="facts">
+      <div class="fact"><b>21</b><span>circuit links</span></div>
+      <div class="fact"><b>8</b><span>GPIO used</span></div>
+      <div class="fact"><b>3.3 V</b><span>logic level</span></div>
+      <div class="fact"><b>0x68</b><span>MPU6050 address</span></div>
+    </div>
+  </div>
+
+  <!-- ================================================== diagram ======== -->
+  <section>
+    <h2>Connection map <em>signals above · power below</em></h2>
+
+    <figure>
+      <div class="board">
+        <svg viewBox="0 0 1436 496" role="img"
+             aria-label="Wiring diagram: ESP32 connects eight GPIO signal lines to the GY-87, SW-420, MQ-2, DFPlayer Mini, stop button and buzzer. The DFPlayer talks over UART on GPIO17 and GPIO16. MQ-2 digital output reaches GPIO34 through a 10 kilo-ohm and 15 kilo-ohm voltage divider. Modules share 5 volt, 3.3 volt and ground rails.">
+        <g transform="translate(0 12)">
+
+          <!-- ===================== signal wires (top channel) ========== -->
+          <!-- GPIO21 -> GY-87 SDA -->
+          <polyline fill="none" stroke="var(--w-sda)" stroke-width="2.2" stroke-linejoin="round"
+                    points="60,100 60,88 252,88 252,100" />
+          <text x="212" y="83" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-sda)">SDA</text>
+
+          <!-- GPIO22 -> GY-87 SCL -->
+          <polyline fill="none" stroke="var(--w-scl)" stroke-width="2.2" stroke-linejoin="round"
+                    points="88,100 88,76 292,76 292,100" />
+          <text x="234" y="71" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-scl)">SCL</text>
+
+          <!-- SW-420 DO -> GPIO4 -->
+          <polyline fill="none" stroke="var(--w-sig)" stroke-width="2.2" stroke-linejoin="round"
+                    points="116,100 116,64 440,64 440,100" />
+          <text x="300" y="59" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-sig)">DO → GPIO4</text>
+
+          <!-- GPIO17 (TX) -> 1k -> DFPlayer RX -->
+          <polyline fill="none" stroke="var(--w-play)" stroke-width="2.2" stroke-linejoin="round"
+                    points="138,100 138,52 628,52 628,100" />
+          <text x="392" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-play)">GPIO17 → 1K → RX</text>
+
+          <!-- DFPlayer TX -> GPIO16 (RX) -->
+          <polyline fill="none" stroke="var(--w-play)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 3"
+                    points="155,100 155,40 656,40 656,100" />
+          <text x="420" y="35" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-play)">GPIO16 ← TX</text>
+
+          <!-- Button -> GPIO15 -->
+          <polyline fill="none" stroke="var(--w-btn)" stroke-width="2.2" stroke-linejoin="round"
+                    points="172,100 172,28 816,28 816,100" />
+          <text x="494" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-btn)">STOP → GPIO15</text>
+
+          <!-- Buzzer IN -> GPIO18 -->
+          <polyline fill="none" stroke="var(--w-buzz)" stroke-width="2.2" stroke-linejoin="round"
+                    points="188,100 188,16 1004,16 1004,100" />
+          <text x="650" y="11" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-buzz)">GPIO18 → BUZZER IN (ACTIVE HIGH)</text>
+
+          <!-- MQ-2 DO divider -> GPIO34 -->
+          <polyline fill="none" stroke="var(--w-smoke)" stroke-width="2.2" stroke-linejoin="round"
+                    points="198,100 198,4 1192,4 1192,100" />
+          <text x="1050" y="-1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="var(--w-smoke)">GPIO34 ← 10K ← MQ-2 DO · 15K GPIO34 → GND</text>
+
+          <!-- ===================== power drops ========================= -->
+          <!-- ESP32 -->
+          <line x1="60"  y1="240" x2="60"  y2="310" stroke="var(--w-5v)"  stroke-width="2.2" />
+          <line x1="100" y1="240" x2="100" y2="360" stroke="var(--w-3v3)" stroke-width="2.2" />
+          <line x1="140" y1="240" x2="140" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <!-- GY-87 -->
+          <line x1="258" y1="240" x2="258" y2="310" stroke="var(--w-5v)"  stroke-width="2.2" />
+          <line x1="307" y1="240" x2="307" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <line x1="356" y1="240" x2="356" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" stroke-dasharray="6 4" />
+          <!-- SW-420 -->
+          <line x1="448" y1="240" x2="448" y2="360" stroke="var(--w-3v3)" stroke-width="2.2" />
+          <line x1="528" y1="240" x2="528" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <!-- DFPlayer -->
+          <line x1="636" y1="240" x2="636" y2="310" stroke="var(--w-5v)"  stroke-width="2.2" />
+          <line x1="716" y1="240" x2="716" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <!-- Button -->
+          <line x1="880" y1="240" x2="880" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <!-- Buzzer -->
+          <line x1="1012" y1="240" x2="1012" y2="360" stroke="var(--w-3v3)" stroke-width="2.2" />
+          <line x1="1092" y1="240" x2="1092" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+          <!-- MQ-2 -->
+          <line x1="1200" y1="240" x2="1200" y2="310" stroke="var(--w-5v)" stroke-width="2.2" />
+          <line x1="1280" y1="240" x2="1280" y2="410" stroke="var(--w-gnd)" stroke-width="2.2" />
+
+          <!-- ===================== rails ============================== -->
+          <line x1="40" y1="310" x2="1326" y2="310" stroke="var(--w-5v)"  stroke-width="3.4" />
+          <line x1="40" y1="360" x2="1326" y2="360" stroke="var(--w-3v3)" stroke-width="3.4" />
+          <line x1="40" y1="410" x2="1326" y2="410" stroke="var(--w-gnd)" stroke-width="3.4" />
+
+          <text x="1338" y="315" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--w-5v)">5V</text>
+          <text x="1338" y="365" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--w-3v3)">3V3</text>
+          <text x="1338" y="415" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--w-gnd)">GND</text>
+
+          <!-- junction dots: filled = wires joined -->
+          <g>
+            <circle cx="60"  cy="310" r="4.5" fill="var(--w-5v)" />
+            <circle cx="258" cy="310" r="4.5" fill="var(--w-5v)" />
+            <circle cx="636" cy="310" r="4.5" fill="var(--w-5v)" />
+            <circle cx="100" cy="360" r="4.5" fill="var(--w-3v3)" />
+            <circle cx="448" cy="360" r="4.5" fill="var(--w-3v3)" />
+            <circle cx="140" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="307" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="356" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="528" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="716" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="880" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="1012" cy="360" r="4.5" fill="var(--w-3v3)" />
+            <circle cx="1092" cy="410" r="4.5" fill="var(--w-gnd)" />
+            <circle cx="1200" cy="310" r="4.5" fill="var(--w-5v)" />
+            <circle cx="1280" cy="410" r="4.5" fill="var(--w-gnd)" />
+          </g>
+
+          <!-- ===================== module boxes ======================= -->
+          <g stroke="currentColor" stroke-width="1.4" fill="var(--surface)" opacity="1">
+            <rect x="40"  y="100" width="158" height="140" rx="3" />
+            <rect x="228" y="100" width="158" height="140" rx="3" />
+            <rect x="416" y="100" width="158" height="140" rx="3" />
+            <rect x="604" y="100" width="158" height="140" rx="3" />
+            <rect x="792" y="100" width="158" height="140" rx="3" />
+            <rect x="980" y="100" width="158" height="140" rx="3" />
+            <rect x="1168" y="100" width="158" height="140" rx="3" />
+          </g>
+
+          <g font-family="ui-monospace, monospace" fill="currentColor">
+            <!-- ESP32 -->
+            <text x="119" y="163" text-anchor="middle" font-size="17" font-weight="700">ESP32</text>
+            <text x="119" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">DEVKIT V1</text>
+            <text x="60"  y="119" text-anchor="middle" font-size="12" fill="var(--w-sda)">21</text>
+            <text x="88"  y="119" text-anchor="middle" font-size="12" fill="var(--w-scl)">22</text>
+            <text x="116" y="119" text-anchor="middle" font-size="12" fill="var(--w-sig)">4</text>
+            <text x="138" y="119" text-anchor="middle" font-size="12" fill="var(--w-play)">17</text>
+            <text x="155" y="133" text-anchor="middle" font-size="12" fill="var(--w-play)">16</text>
+            <text x="172" y="119" text-anchor="middle" font-size="12" fill="var(--w-btn)">15</text>
+            <text x="188" y="139" text-anchor="middle" font-size="12" fill="var(--w-buzz)">18</text>
+            <text x="188" y="95" text-anchor="middle" font-size="12" fill="var(--w-smoke)">34</text>
+            <text x="60"  y="230" text-anchor="middle" font-size="11" fill="var(--w-5v)">5V</text>
+            <text x="100" y="230" text-anchor="middle" font-size="11" fill="var(--w-3v3)">3V3</text>
+            <text x="140" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+
+            <!-- GY-87 -->
+            <text x="307" y="163" text-anchor="middle" font-size="17" font-weight="700">GY-87</text>
+            <text x="307" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">MPU6050 ACCEL</text>
+            <text x="252" y="119" text-anchor="middle" font-size="12" fill="var(--w-sda)">SDA</text>
+            <text x="292" y="119" text-anchor="middle" font-size="12" fill="var(--w-scl)">SCL</text>
+            <text x="258" y="230" text-anchor="middle" font-size="11" fill="var(--w-5v)">VCC_IN</text>
+            <text x="307" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+            <text x="356" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">FSYNC</text>
+
+            <!-- SW-420 -->
+            <text x="495" y="163" text-anchor="middle" font-size="17" font-weight="700">SW-420</text>
+            <text x="495" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">VIBRATION</text>
+            <text x="440" y="119" text-anchor="middle" font-size="12" fill="var(--w-sig)">DO</text>
+            <text x="448" y="230" text-anchor="middle" font-size="11" fill="var(--w-3v3)">VCC</text>
+            <text x="528" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+
+            <!-- DFPlayer -->
+            <text x="683" y="163" text-anchor="middle" font-size="17" font-weight="700">DFPLAYER</text>
+            <text x="683" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">MP3 · SD + SPEAKER</text>
+            <text x="628" y="119" text-anchor="middle" font-size="12" fill="var(--w-play)">RX</text>
+            <text x="656" y="119" text-anchor="middle" font-size="12" fill="var(--w-play)">TX</text>
+            <text x="636" y="230" text-anchor="middle" font-size="11" fill="var(--w-5v)">VCC</text>
+            <text x="716" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+
+            <!-- Button -->
+            <text x="871" y="163" text-anchor="middle" font-size="17" font-weight="700">STOP</text>
+            <text x="871" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">MOMENTARY</text>
+            <text x="816" y="119" text-anchor="middle" font-size="12" fill="var(--w-btn)">LEG A</text>
+            <text x="880" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">LEG B</text>
+
+            <!-- Buzzer -->
+            <text x="1059" y="163" text-anchor="middle" font-size="17" font-weight="700">BUZZER</text>
+            <text x="1059" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">CONFIGURED ACTIVE HIGH</text>
+            <text x="1004" y="119" text-anchor="middle" font-size="12" fill="var(--w-buzz)">IN</text>
+            <text x="1012" y="230" text-anchor="middle" font-size="11" fill="var(--w-3v3)">VCC</text>
+            <text x="1092" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+
+            <!-- MQ-2 -->
+            <text x="1247" y="163" text-anchor="middle" font-size="17" font-weight="700">MQ-2</text>
+            <text x="1247" y="182" text-anchor="middle" font-size="11" fill="var(--ink-faint)">SMOKE / GAS · DO</text>
+            <text x="1192" y="119" text-anchor="middle" font-size="12" fill="var(--w-smoke)">DO</text>
+            <text x="1200" y="230" text-anchor="middle" font-size="11" fill="var(--w-5v)">VCC</text>
+            <text x="1280" y="230" text-anchor="middle" font-size="11" fill="var(--w-gnd)">GND</text>
+          </g>
+
+          <text x="40" y="450" font-family="ui-monospace, monospace" font-size="12" fill="var(--ink-faint)">
+            ● = wires joined     plain crossing = not joined     dashed = tie-off, no current flows
+          </text>
+          <text x="40" y="470" font-family="ui-monospace, monospace" font-size="12" fill="var(--ink-faint)">
+            ESP32 feeds both rails: 5V pin is VIN, 3V3 pin is the onboard regulator · dashed purple = DFPlayer TX back to ESP32
+          </text>
+        </g>
+        </svg>
+      </div>
+
+      <div class="key">
+        <i class="k5v">5V</i>
+        <i class="k3v3">3.3V</i>
+        <i class="kgnd">GND</i>
+        <i class="ksda">I²C SDA</i>
+        <i class="kscl">I²C SCL</i>
+        <i class="ksig">SW-420 DO</i>
+        <i class="kplay">DFPlayer UART</i>
+        <i class="kbtn">Stop button</i>
+        <i class="kbuzz">Buzzer</i>
+        <i class="ksmoke">MQ-2 DO divider</i>
+      </div>
+
+      <figcaption>
+        Signals cross the top channel; power drops to three shared rails at the bottom.
+        The GY-87, DFPlayer and MQ-2 sit on 5&nbsp;V; the SW-420 and buzzer module sit on 3.3&nbsp;V.
+        MQ-2 DO is reduced to a safe maximum of 3.0&nbsp;V by the 10&nbsp;kΩ / 15&nbsp;kΩ divider before GPIO34. Everything shares one ground —
+        that single rail is what makes the sensor readings and the DFPlayer serial link agree
+        on what zero volts means. The GY-87's FSYNC line joins the same rail — it is an
+        unused CMOS input, and an unused input left floating drifts and couples noise into
+        the sample timing, so it is pinned low rather than left open.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ================================================== per module ===== -->
+  <section>
+    <h2>Wire by wire <em>all modules</em></h2>
+
+    <div class="modules">
+
+      <article class="module">
+        <header>
+          <h3>GY-87</h3>
+          <span>accelerometer · I²C only</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip c5v"></span>VCC_IN</td><td class="pin">5V / VIN</td><td class="note">Onboard regulator. Do not also feed the 3.3&nbsp;V pad.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>GND</td><td class="pin">GND</td><td class="note">—</td></tr>
+            <tr><td class="pin"><span class="chip csda"></span>SDA</td><td class="pin">GPIO 21</td><td class="note">Pull-ups are on the module already.</td></tr>
+            <tr><td class="pin"><span class="chip cscl"></span>SCL</td><td class="pin">GPIO 22</td><td class="note">100&nbsp;kHz in the sketch for breadboard stability.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>FSYNC</td><td class="pin">GND</td><td class="note">Unused MPU6050 input — tied low so it can't float and inject noise.</td></tr>
+            <tr><td class="pin">INTA · DRDY · 3.3V</td><td class="pin">—</td><td class="note">Outputs. Leave unconnected. Never feed the 3.3V pad while VCC_IN is powered.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="module">
+        <header>
+          <h3>SW-420</h3>
+          <span>vibration switch · digital</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip c3v3"></span>VCC</td><td class="pin">3V3</td><td class="note">3.3&nbsp;V so DO stays GPIO-safe.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>GND</td><td class="pin">GND</td><td class="note">—</td></tr>
+            <tr><td class="pin"><span class="chip csig"></span>DO</td><td class="pin">GPIO 4</td><td class="note">Interrupt on <code>CHANGE</code>, both edges counted.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="module">
+        <header>
+          <h3>MQ-2</h3>
+          <span>smoke / gas · DO, read as a voltage</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip c5v"></span>VCC</td><td class="pin">5V / VIN</td><td class="note">The heater requires 5&nbsp;V and significant current.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>GND</td><td class="pin">GND</td><td class="note">Common ground with the ESP32.</td></tr>
+            <tr><td class="pin"><span class="chip csmoke"></span>DO</td><td class="pin">10 kΩ → GPIO 34</td><td class="note">Add 15&nbsp;kΩ from the GPIO34 junction to GND. DO goes LOW on gas; under 1000&nbsp;mV counts as smoke. Set the trip point with the module's pot.</td></tr>
+            <tr><td class="pin">AO</td><td class="pin">—</td><td class="note">Leave unconnected. To use AO instead, move the divider to AO and set <code>SMOKE_USE_DO = false</code>.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="module">
+        <header>
+          <h3>DFPlayer Mini</h3>
+          <span>mp3 playback · UART 9600</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip c5v"></span>VCC</td><td class="pin">5V / VIN</td><td class="note">Louder at 5&nbsp;V.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>GND</td><td class="pin">GND</td><td class="note">Either GND pin.</td></tr>
+            <tr><td class="pin"><span class="chip cplay"></span>RX</td><td class="pin">1 kΩ → GPIO 17</td><td class="note">ESP32 TX. The resistor stops hiss from 3.3&nbsp;V logic into a 5&nbsp;V module.</td></tr>
+            <tr><td class="pin"><span class="chip cplay"></span>TX</td><td class="pin">GPIO 16</td><td class="note">ESP32 RX. Direct wire. Reports when a track ends so it can loop.</td></tr>
+            <tr><td class="pin">SPK_1 / SPK_2</td><td class="pin">speaker</td><td class="note">3&nbsp;W max, 4–8&nbsp;Ω.</td></tr>
+            <tr><td class="pin">microSD</td><td class="pin">/mp3/0001.mp3 · 0002.mp3</td><td class="note">FAT32. 0001 plays for an earthquake, 0002 for smoke. Four-digit names.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="module">
+        <header>
+          <h3>Buzzer module</h3>
+          <span>repeating alarm · digital input</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip c3v3"></span>VCC</td><td class="pin">3V3</td><td class="note">Use a 3.3&nbsp;V-compatible module.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>GND</td><td class="pin">GND</td><td class="note">Common ground with the ESP32.</td></tr>
+            <tr><td class="pin"><span class="chip cbuzz"></span>IN / SIG</td><td class="pin">GPIO 18</td><td class="note">LOW is silent, HIGH sounds. Repeats 300&nbsp;ms ON / 200&nbsp;ms OFF during alarm.</td></tr>
+            <tr><td class="pin">10 kΩ resistor</td><td class="pin">GPIO 18 → GND</td><td class="note">External pull-down keeps the buzzer silent before firmware starts.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="module">
+        <header>
+          <h3>Stop button</h3>
+          <span>momentary · active low</span>
+        </header>
+        <table>
+          <thead><tr><th>Module pin</th><th>Goes to</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pin"><span class="chip cbtn"></span>Leg A</td><td class="pin">GPIO 15</td><td class="note"><code>INPUT_PULLUP</code>, so no resistor needed. Do not hold during ESP32 boot.</td></tr>
+            <tr><td class="pin"><span class="chip cgnd"></span>Leg B</td><td class="pin">GND</td><td class="note">Press pulls the pin low; debounced 50&nbsp;ms.</td></tr>
+            <tr><td class="pin">GPIO 2</td><td class="pin">onboard LED</td><td class="note">No wire. Blinks until fully armed, turns off when ready, and stays solid during an alarm.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================================================== cautions ======= -->
+  <section>
+    <h2>Before you power it <em>seven ways this bites</em></h2>
+
+    <div class="cautions">
+
+      <div class="caution">
+        <b>One ground, always</b>
+        <p>Every GND pin must reach the same rail. A module powered from a second supply
+        with a floating ground reads garbage on I²C and triggers the alarm at random.</p>
+      </div>
+
+      <div class="caution">
+        <b>MQ-2 needs a divider</b>
+        <p>Never wire a 5&nbsp;V MQ-2 DO pin straight to GPIO34. Use 10&nbsp;kΩ from DO
+        to GPIO34 and 15&nbsp;kΩ from GPIO34 to GND. The module is a prototype gas
+        indicator, not a replacement for a certified smoke alarm.</p>
+      </div>
+
+      <div class="caution">
+        <b>RX and TX cross</b>
+        <p>ESP32 GPIO17 (TX) goes to DFPlayer RX, and DFPlayer TX goes to GPIO16 (RX). Wired
+        straight across, the player never hears a command and the alarm stays silent.</p>
+      </div>
+
+      <div class="caution">
+        <b>Original wiring compatibility</b>
+        <p>The stop line uses GPIO 15 to match the original build. It is an ESP32
+          strapping pin, so do not hold STOP while powering or resetting the board.</p>
+      </div>
+
+      <div class="caution">
+        <b>Speaker current</b>
+        <p>The DFPlayer amplifier pulls a spike when playback starts. On a weak USB port that dip can
+        brown-out the ESP32 mid-alarm. If it reboots when the sound fires, give the DFPlayer
+        its own 5&nbsp;V supply, grounds tied.</p>
+      </div>
+
+      <div class="caution">
+        <b>GY-87 power pads</b>
+        <p>The board has both a 5&nbsp;V input pad and a 3.3&nbsp;V pad that bypasses the
+        regulator. Feed exactly one. Feeding both back-drives the regulator.</p>
+      </div>
+
+      <div class="caution">
+        <b>Mount it, don't dangle it</b>
+        <p>Both sensors read whatever the board is bolted to. A breadboard on a desk picks
+        up typing. Fix the assembly to a wall or floor before you tune the thresholds.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================== bring-up ======= -->
+  <section>
+    <h2>Bring-up order <em>each step gates the next</em></h2>
+
+    <ol class="bringup">
+      <li>
+        <div>
+          <strong>Power and ground only</strong>
+          <p>Wire the three rails, nothing else. Confirm 5&nbsp;V and 3.3&nbsp;V with a meter
+          before any module goes in.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>GY-87 on I²C</strong>
+          <p>Connect SDA and SCL. The main sketch expects the MPU6050 at <code>0x68</code>
+          and checks its identity and configuration. If Serial Monitor shows
+          <code>SENSOR FAULT</code>, check the power and wiring. The sketch retries
+          the connection every 2 seconds.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>DFPlayer and SD card</strong>
+          <p>Format the card FAT32, make a folder named <code>mp3</code>, and copy in
+          <code>0001.mp3</code> first, then <code>0002.mp3</code>. The main sketch plays by
+          file position. Wire RX, TX, power and the speaker, then check Serial Monitor
+          for DFPlayer responses. Set <code>DF_LOOP_EARTHQUAKE_MS</code> and
+          <code>DF_LOOP_SMOKE_MS</code> to suit your recordings.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>SW-420 threshold</strong>
+          <p>Turn the module's pot until the DO LED sits just off at rest and flickers on a
+          firm tap. The pot sets what counts as a pulse; <code>SW_PULSES_TRIGGER</code> sets
+          how many pulses per second count as a quake. Telemetry remains
+          <code>SW UNVERIFIED</code> until at least one real edge is observed.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>MQ-2 warm-up and smoke test</strong>
+          <p>Power the module from 5&nbsp;V, verify the divider junction never exceeds
+          3.3&nbsp;V, then wait 20&nbsp;s in clean air. Telemetry changes from <code>W</code>
+          to ready and shows <code>smoke reading/threshold mV</code>; clean air should read
+          well above 1000&nbsp;mV. Turn the pot until the DO LED is off in clean air. Use detector-test
+          aerosol or a little incense smoke at a safe distance—never an open flame.
+          A reading below 1000&nbsp;mV for 3&nbsp;s starts the alarm in DO mode.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Full sketch, then tune</strong>
+          <p>Flash <code>earthquake_detector.ino</code>, wait for <code>armed</code>, and shake
+          the mounted detector for more than 3&nbsp;s. Brief knocks may show DANGER but must not
+          alarm. Both danger motion and the combined A/S vote use 500&nbsp;ms duty windows.
+          Sustained evidence shows <code>D</code> or <code>V</code>, reaches
+          <code>quake 1.0/1.0s</code>, latches the LED, and repeats the sound. Keep
+          <code>mpu q</code> near 100%. Press stop; it re-arms after 3&nbsp;s of quiet. Raise
+          <code>STA_MIN_G</code> if it's jumpy, lower it if it's deaf.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    Pin map mirrors the constants at the top of earthquake_detector.ino — edit both together
+  </footer>
+
+</div>

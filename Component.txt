@@ -1,0 +1,18 @@
+ESP32 earthquake and smoke detector parts
+
+1 x classic ESP32 DevKit (ESP32 Dev Module target)
+1 x GY-87 module with MPU6050 accelerometer
+1 x SW-420 vibration switch module
+1 x MQ-2 smoke/gas sensor module
+1 x DFPlayer Mini
+1 x FAT32 microSD card, up to 32 GB
+1 x speaker for the DFPlayer Mini
+1 x three-pin buzzer module, active-high in the reference build
+1 x momentary push button
+1 x 1 kΩ resistor for the DFPlayer RX signal
+2 x 10 kΩ resistors, one for the MQ-2 divider and one for the buzzer pull-down
+1 x 15 kΩ resistor for the MQ-2 divider
+1 x regulated 5 V supply sized for the MQ-2 heater and DFPlayer
+Breadboard and jumper wires
+
+See earthquake_detector/WIRING.md for module voltages, connections, and tuning.
