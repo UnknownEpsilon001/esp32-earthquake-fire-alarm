@@ -56,6 +56,6 @@ Both sketches compile for `esp32:esp32:esp32` with Espressif's Arduino core 3.3.
 
 ## License
 
-Copyright 2026 UnknownEpsilon001.
+Copyright 2026 UnknownAimo.
 
 The firmware and project documentation use the [Apache License 2.0](LICENSE).
