@@ -1,4 +1,4 @@
-# Earthquake + smoke detector — wiring & tuning
+# Earthquake and fire alarm wiring and tuning
 
 ## Parts
 - ESP32 DevKit

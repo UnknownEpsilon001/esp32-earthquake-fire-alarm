@@ -1,4 +1,4 @@
-ESP32 earthquake and smoke detector parts
+ESP32 earthquake and fire alarm parts
 
 1 x classic ESP32 DevKit (ESP32 Dev Module target)
 1 x GY-87 module with MPU6050 accelerometer

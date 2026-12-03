@@ -1,6 +1,6 @@
-# ESP32 Earthquake and Smoke Detector
+# ESP32 Earthquake and Fire Alarm
 
-An Arduino prototype that detects local shaking with an MPU6050 and SW-420 and monitors an MQ-2 for smoke or gas. Both alarm paths use a buzzer and a DFPlayer Mini. A stop button silences the alarm. A smoke alarm takes priority if an earthquake alarm is already playing.
+An Arduino prototype with two alarm functions. The earthquake alarm uses an MPU6050 and SW-420 to detect local shaking. The fire alarm uses an MQ-2 smoke and gas sensor. Both alarms use a buzzer and a DFPlayer Mini, and the stop button silences either one. The fire alarm takes priority if an earthquake alarm is already playing.
 
 Use this project for bench experiments. Keep a certified smoke alarm installed and follow official earthquake alerts.
 
